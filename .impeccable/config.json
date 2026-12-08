@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "v2/scroll.css"
+        ],
+        "createdAt": "2026-12-08T20:40:52.468Z",
+        "reason": "assistant decision: hard-stop two-color fill that sweeps with scroll to change emphasis (requested scroll-synced 'cambios de énfasis'); at rest the word is solid blue"
+      }
+    ]
+  }
+}

@@ -56,6 +56,7 @@
   </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="fonts/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -106,14 +107,13 @@
             <polygon class="hex-inner" points="200,90 295.3,145 295.3,255 200,310 104.7,255 104.7,145"/>
             <path class="hex-flow" d="M200 200 L347.2 115 M200 200 L347.2 285 M200 200 L52.8 285 M200 200 L52.8 115"/>
           </svg>
-          <div class="seal hex-core" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
-              <circle cx="60" cy="60" r="59" class="seal-disk"/>
-              <g class="seal-spin"><text><textPath href="#ring">HEXNEX · TECNOLOGÍA QUE IMPULSA TU NEGOCIO ·</textPath></text></g>
-              <circle cx="60" cy="60" r="31" class="seal-core"/>
-            </svg>
-            <img src="logo-mark.png" alt="" width="44" height="44">
+          <div class="hex3d" aria-hidden="true">
+            <div class="hex3d-tilt">
+              <div class="hex3d-body" data-hex3d>
+                <span class="hex3d-face"><img src="logo-mark.png" alt="" width="160" height="160"></span>
+              </div>
+            </div>
+            <span class="hex3d-shadow"></span>
           </div>
             <a class="node n1" href="#servicios"><span class="node-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span>Sitios web</a>
             <a class="node n2" href="#servicios"><span class="node-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Asistente de WhatsApp</a>
@@ -129,7 +129,7 @@
 
     <section class="sheet offer" id="servicios" aria-labelledby="servicios-t">
       <div class="offer-head">
-        <h2 id="servicios-t" class="display-2">Lo que hacemos por tu negocio.</h2>
+        <h2 id="servicios-t" class="display-2">Lo que hacemos por <span class="accent">tu negocio</span>.</h2>
         <p>Cuatro servicios que puedes contratar por separado o juntos. Todos empiezan con una conversación por WhatsApp.</p>
       </div>
       <ul class="offer-list">
@@ -168,8 +168,20 @@
       </ul>
     </section>
 
+    <section class="impact" aria-labelledby="impact-t">
+      <span class="impact-24" aria-hidden="true">24h</span>
+      <div class="sheet impact-inner">
+        <p class="impact-label">Asistente de WhatsApp · a cualquier hora</p>
+        <h2 id="impact-t" class="impact-title" data-kinetic>Tu negocio, atendiendo <span class="accent">aunque tú no estés.</span></h2>
+        <div class="impact-foot">
+          <p>Responde con la información de tu negocio, anota a cada interesado y te avisa cuando hay un pedido.</p>
+          <a class="wa-btn wa-btn-lg" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20quiero%20un%20asistente%20de%20WhatsApp%20para%20mi%20negocio."><span class="wa-dot"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-label">Quiero mi asistente</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="sheet feats" aria-labelledby="feats-t">
-      <h2 id="feats-t" class="display-2">Incluido en cada proyecto.</h2>
+      <h2 id="feats-t" class="display-2">Incluido en <span class="accent">cada proyecto</span>.</h2>
       <ul class="feat-grid">
         <li><span class="feat-ico"><svg aria-hidden="true"><use href="#i-ruler"/></svg></span><h3>Diseño según tu negocio</h3><p>Partimos de cómo vendes y atiendes, no de una plantilla.</p></li>
         <li><span class="feat-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Se ve bien en el celular</h3><p>Tus clientes te visitan desde el teléfono; ahí tiene que verse perfecto.</p></li>
@@ -182,7 +194,7 @@
 
     <section class="sheet works" id="trabajos" aria-labelledby="trabajos-t">
       <div class="works-head">
-        <h2 id="trabajos-t" class="display-2">Nuestro trabajo.</h2>
+        <h2 id="trabajos-t" class="display-2">Nuestro <span class="accent">trabajo</span>.</h2>
         <p>Sitios, sistemas y asistentes que ya están funcionando. También construimos asistentes de WhatsApp para las agencias de turismo <b>Visiting Galapagos</b> y <b>Travel Sant</b>.</p>
       </div>
       <div class="folio">

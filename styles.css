@@ -3,6 +3,7 @@
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/hanken-grotesk-400.woff2") format("woff2"); }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/hanken-grotesk-500.woff2") format("woff2"); }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/hanken-grotesk-600.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/hanken-grotesk-800.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/jetbrains-mono-400.woff2") format("woff2"); }
 
 :root {
@@ -673,4 +674,130 @@ h1 .accent { color: var(--blue); }
   html { scroll-behavior: auto; }
   .seal-spin { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- v5: impacto (tipografía pesada, hexágono 3D, bloque 24 h, movimiento) ---------- */
+
+/* Tipografía: titulares en 800, apretados, con la palabra clave en color */
+h1 { font-weight: 800; letter-spacing: -0.045em; }
+.hero h1 { font-size: clamp(52px, 6.8vw, 104px); line-height: 0.92; }
+.display-2 { font-weight: 800; font-size: clamp(40px, 5vw, 76px); line-height: 0.98; letter-spacing: -0.04em; }
+.display-2 .accent { color: var(--blue); }
+.back h2, .band h2 { font-weight: 800; letter-spacing: -0.045em; }
+.offer-row h3 { font-weight: 600; letter-spacing: -0.03em; }
+.feat-grid h3, .method h3, .folio-card figcaption b { font-weight: 600; }
+
+/* Hexágono 3D del hero */
+.hex3d {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: 40%; aspect-ratio: 1 / 1.1547; translate: -50% -50%;
+  perspective: 900px;
+}
+.hex3d-tilt { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); transition: transform 0.6s var(--ease); }
+.hex3d-body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: hex-sway 9s ease-in-out infinite alternate, hex-float 4.5s ease-in-out infinite alternate; }
+.hex3d-layer, .hex3d-face {
+  position: absolute; inset: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.hex3d::before {
+  content: ""; position: absolute; inset: -45%; z-index: -1;
+  background: radial-gradient(closest-side, rgb(0 205 234 / 0.45), transparent 70%);
+}
+.hex3d-layer {
+  transform: translateZ(calc(var(--z) * -4.5px));
+  background: linear-gradient(160deg, #1d5fd6, #0a2a7a 60%, #061a4f);
+}
+.hex3d-layer:first-child { background: var(--cyan); }
+.hex3d-face {
+  transform: translateZ(1px);
+  display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--cyan) 0%, var(--blue) 55%, var(--blue-deep) 100%);
+}
+.hex3d-face::before {
+  content: ""; position: absolute; inset: 11%;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(150deg, #fff, var(--paper));
+}
+.hex3d-face img { position: relative; width: 58%; height: auto; }
+.hex3d-face::after {
+  content: ""; position: absolute; inset: -20%;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.85) 50%, transparent 62%);
+  transform: translateX(-80%); animation: hex-sheen 6s var(--ease) infinite;
+  mix-blend-mode: soft-light;
+}
+.hex3d-shadow {
+  position: absolute; left: 12%; right: 12%; bottom: -16%; height: 14%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+  filter: blur(6px); animation: hex-shadow 4.5s ease-in-out infinite alternate;
+}
+@keyframes hex-sway { from { transform: rotateX(14deg) rotateY(-32deg); } to { transform: rotateX(-4deg) rotateY(32deg); } }
+@keyframes hex-float { from { translate: 0 -4%; } to { translate: 0 4%; } }
+@keyframes hex-shadow { from { scale: 0.8; opacity: 0.55; } to { scale: 1.05; opacity: 0.9; } }
+@keyframes hex-sheen { 0%, 55% { transform: translateX(-80%); } 100% { transform: translateX(80%); } }
+
+/* Entrada del hero, solo CSS: se ve completo aunque falle el JS */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: rise-in 1s var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+  .hero-graphic { animation: zoom-in 1.2s var(--ease) 0.15s both; }
+  .hero-foot { animation: rise-in 1s var(--ease) 0.4s both; }
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(36px); filter: blur(6px); } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.86) rotate(-6deg); } }
+
+/* Bloque de impacto: color de marca a todo el ancho y titular que se enciende con el scroll */
+.impact {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: clamp(96px, 13vh, 150px);
+  padding-block: clamp(110px, 18vh, 200px);
+  color: #fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.2v32.3L28 64.7 0 48.5V16.2zM28 64.7 56 80.9V97M28 64.7 0 80.9V97' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 56px 97px,
+    radial-gradient(70% 90% at 90% 10%, rgb(0 205 234 / 0.55), transparent 60%),
+    linear-gradient(135deg, #005fd6 0%, var(--blue-deep) 65%, var(--ink) 100%);
+}
+.impact-24 {
+  position: absolute; right: -2vw; bottom: -0.18em; z-index: -1;
+  font-weight: 800; font-size: clamp(220px, 38vw, 620px); line-height: 1; letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / 0.14);
+  translate: 0 calc(var(--p, 0.5) * -14%);
+  pointer-events: none; user-select: none;
+}
+.impact-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #e6f9fc; }
+.impact-title {
+  margin-top: 28px; max-width: 13ch;
+  font-weight: 800; font-size: clamp(48px, 8vw, 128px); line-height: 0.92; letter-spacing: -0.05em;
+}
+.impact-title .accent { color: #8ff0ff; }
+.kw { transition: opacity 0.5s var(--ease), filter 0.5s var(--ease); }
+.is-kinetic .kw { opacity: 0.16; filter: blur(2px); }
+.is-kinetic .kw.is-lit { opacity: 1; filter: none; }
+.impact-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 28px 48px; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.22); }
+.impact-foot p { max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); color: #e6eeff; }
+.impact .wa-btn { color: #fff; }
+.impact :focus-visible { outline-color: #fff; }
+.impact ::selection { background: var(--cyan); color: var(--ink); }
+
+/* Revelado al hacer scroll: solo con JS y sin reducción de movimiento */
+.rv { opacity: 0; transform: translateY(44px); filter: blur(4px); }
+.rv.is-in {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s), filter 0.8s var(--ease) var(--d, 0s);
+}
+
+.hero-graphic .node { z-index: 3; }
+@media (max-width: 900px) {
+  .hex3d { width: 38%; }
+}
+@media (max-width: 600px) {
+  .hex3d { width: 30%; }
+  .impact { padding-block: 96px; }
+  .impact-title { font-size: clamp(42px, 12vw, 64px); }
+  .impact-foot { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hex3d-body { animation: none; transform: rotateX(8deg) rotateY(-18deg); }
+  .hex3d-face::after, .hex3d-shadow { animation: none; }
+  .impact-24 { translate: none; }
 }

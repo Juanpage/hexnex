@@ -19,7 +19,8 @@
   <link rel="preload" href="fonts/hanken-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261211b">
   <link rel="stylesheet" href="hero3d.css?v=20261211d">
-  <link rel="stylesheet" href="scroll.css?v=20261211e">
+  <link rel="stylesheet" href="scroll.css?v=20261211f">
+  <link rel="stylesheet" href="servicios.css?v=20261211">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -85,101 +86,126 @@
         <h2 id="servicios-t" class="display-2">Lo que hacemos por <span class="accent">tu negocio</span>.</h2>
         <p>Cuatro servicios que puedes contratar por separado o juntos. Todos empiezan con una conversación por WhatsApp.</p>
       </div>
-      <div class="svc-story">
-        <div class="svc-stage" aria-hidden="true">
-          <div class="svc-meter"><span class="svc-num">01</span><span class="svc-of">/ 04</span></div>
-          <div class="svc-screen">
-            <div class="ui ui-web" data-ui="0">
-              <div class="ui-bar"><i></i><i></i><i></i><span class="b ui-url" style="--i:0">ferretería san blas · ejemplo</span></div>
-              <div class="ui-web-body">
-                <div class="b ui-site-head" style="--i:1"><span class="ui-mark">SB</span><b>San Blas</b><span class="ui-menu"><span>Productos</span><span>Envíos</span><span>Contacto</span></span></div>
-                <div class="b ui-hero" style="--i:2">
-                  <small>Ferretería en Quito</small>
-                  <strong>Todo para tu obra, con envío a tu casa.</strong>
-                  <span class="ui-cta"><svg class="ico"><use href="#i-whatsapp"/></svg>Cotizar por WhatsApp</span>
+      <div class="svc-plates">
+
+        <article class="svc-plate" id="svc-web">
+          <div class="svc-copy">
+            <h3>Páginas web</h3>
+            <p class="svc-lead">Tu página propia, para que te encuentren en Google y te escriban.</p>
+            <ul class="svc-incl"><li>Cotización, reservas o pedidos</li><li>Botón directo a tu WhatsApp</li><li>Se ve bien en el celular</li></ul>
+            <a class="svc-ask" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.">Preguntar por una página web<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="svc-scene scene-web" aria-label="Ejemplo: la página de una ferretería en computador y en celular, y el aviso de una cotización recibida por WhatsApp.">
+            <div class="sc-browser sc-a">
+              <div class="sc-bar"><i></i><i></i><i></i><span>Ferretería San Blas · ejemplo</span></div>
+              <div class="sw-site">
+                <div class="sw-head"><span class="sw-mark">SB</span><b>San Blas</b><nav><span>Productos</span><span>Envíos</span><span>Contacto</span></nav></div>
+                <div class="sw-hero">
+                  <div><small>Ferretería en Quito</small><strong>Todo para tu obra, con envío a tu casa.</strong><span class="sw-btns"><span class="sw-wa"><svg class="ico"><use href="#i-whatsapp"/></svg>Cotizar por WhatsApp</span><span class="sw-ghost">Ver productos</span></span></div>
+                  <svg class="sw-art" viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="40" width="44" height="52" rx="5" fill="#fff"/><rect x="14" y="40" width="44" height="14" rx="5" fill="#00cdea"/><rect x="24" y="30" width="24" height="10" rx="3" fill="#cfe3ff"/><path d="M68 92V58l16-14 16 14v34z" fill="#0e2358"/><rect x="78" y="70" width="12" height="22" fill="#00cdea"/><circle cx="100" cy="26" r="9" fill="#ffd36b"/></svg>
                 </div>
-                <div class="ui-products">
-                  <span class="b ui-prod" style="--i:4"><i class="ui-swatch s1"></i>Pintura de caucho<small>Pedir cotización</small></span>
-                  <span class="b ui-prod" style="--i:5"><i class="ui-swatch s2"></i>Cemento y bloques<small>Pedir cotización</small></span>
-                  <span class="b ui-prod" style="--i:6"><i class="ui-swatch s3"></i>Herramientas<small>Pedir cotización</small></span>
+                <div class="sw-grid">
+                  <span class="sw-card"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="12" y="8" width="24" height="28" rx="3" fill="#eaf3ff" stroke="#0240af" stroke-width="1.5"/><path d="M12 15h24" stroke="#0240af" stroke-width="1.5"/><path d="M18 8V5h12v3" fill="none" stroke="#0240af" stroke-width="1.5"/><rect x="17" y="21" width="14" height="8" rx="2" fill="#00cdea"/></svg><b>Pintura de caucho</b><small>Galón · varios colores</small></span>
+                  <span class="sw-card"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M10 12l4-5h20l4 5v22H10z" fill="#e7e2d8" stroke="#8a7d68" stroke-width="1.5"/><path d="M10 12h28" stroke="#8a7d68" stroke-width="1.5"/><rect x="17" y="18" width="14" height="9" rx="1" fill="#fff" stroke="#8a7d68"/></svg><b>Cemento</b><small>Saco de 50 kg</small></span>
+                  <span class="sw-card"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M14 30l14-14" stroke="#0e2358" stroke-width="3" stroke-linecap="round"/><path d="M26 10a6 6 0 0 0 8 8l-4 1-5-5z" fill="#ffb020" stroke="#0e2358" stroke-width="1.5"/><path d="M32 30L18 16" stroke="#f08a00" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="14" r="4" fill="none" stroke="#0e2358" stroke-width="1.5"/></svg><b>Herramientas</b><small>Manuales y eléctricas</small></span>
                 </div>
               </div>
             </div>
-            <div class="ui ui-chat" data-ui="1">
-              <div class="ui-chat-head"><span class="ui-avatar">FS</span><b>Ferretería San Blas</b><small>Asistente · ejemplo</small></div>
-              <div class="ui-chat-body">
-                <span class="b msg-in" style="--i:0.5">Hola, ¿tienen pintura de caucho blanca?</span>
-                <span class="b msg-out" style="--i:2">¡Hola! Sí, tenemos. ¿Lo retiras o te lo enviamos?</span>
-                <span class="b msg-in" style="--i:3.5">Envíenmelo a La Floresta, porfa.</span>
-                <span class="b msg-out" style="--i:5">Listo. Te confirmamos el envío mañana.</span>
-                <span class="b ui-note" style="--i:6.5">Pedido anotado · te avisamos</span>
+            <div class="sc-phone sc-b">
+              <div class="sp-screen">
+                <div class="sw-head"><span class="sw-mark">SB</span><b>San Blas</b></div>
+                <div class="sp-hero"><strong>Todo para tu obra</strong><span class="sw-wa"><svg class="ico"><use href="#i-whatsapp"/></svg>Cotizar</span></div>
+                <span class="sp-row"><i class="c1"></i>Pintura de caucho</span>
+                <span class="sp-row"><i class="c2"></i>Cemento</span>
+                <span class="sp-row"><i class="c3"></i>Herramientas</span>
               </div>
             </div>
-            <div class="ui ui-sys" data-ui="2">
-              <div class="ui-sys-top"><b class="b" style="--i:0">Panel de ejemplo</b><span class="ui-sys-tabs"><span class="b is-on" style="--i:0.5">Pedidos</span><span class="b" style="--i:0.8">Clientes</span><span class="b" style="--i:1.1">Inventario</span></span></div>
-              <div class="ui-kpis">
-                <span class="b ui-kpi" style="--i:1.5"><small>Pedidos hoy</small><b>12</b></span>
-                <span class="b ui-kpi" style="--i:2"><small>Por cotizar</small><b>3</b></span>
-                <span class="b ui-kpi" style="--i:2.5"><small>Clientes nuevos</small><b>5</b></span>
-              </div>
-              <div class="ui-chart-box">
-                <small class="b" style="--i:3">Pedidos de la semana · ejemplo</small>
-                <div class="ui-chart"><i class="b" style="--i:3.3;--h:.45"></i><i class="b" style="--i:3.7;--h:.7"></i><i class="b" style="--i:4.1;--h:.55"></i><i class="b" style="--i:4.5;--h:.85"></i><i class="b" style="--i:4.9;--h:.65"></i><i class="b" style="--i:5.3;--h:1"></i></div>
-                <div class="ui-days" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div>
-              </div>
-              <div class="ui-orders">
-                <span class="b" style="--i:6"><b>Andrea M.</b>Galón de caucho blanco<em class="go">Listo</em></span>
-                <span class="b" style="--i:6.6"><b>Carlos P.</b>20 sacos de cemento<em>Por cotizar</em></span>
-              </div>
-            </div>
-            <div class="ui ui-care" data-ui="3">
-              <div class="b ui-care-head" style="--i:0"><b>Reporte del mes</b><small>tu sitio · ejemplo</small></div>
-              <div class="ui-care-main">
-                <div class="ui-ring"><span>Al día<small>sitio en línea</small></span></div>
-                <ul class="ui-checks">
-                  <li class="b" style="--i:2"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Respaldo de tu información<small>hoy, 03:00</small></span></li>
-                  <li class="b" style="--i:3.5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Actualizaciones de seguridad<small>esta semana</small></span></li>
-                  <li class="b" style="--i:5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Nuevo horario publicado<small>lo pediste por WhatsApp</small></span></li>
-                </ul>
+            <div class="sc-toast sc-c"><span class="st-ico"><svg class="ico"><use href="#i-whatsapp"/></svg></span><span><b>Nueva cotización</b>2 galones de pintura blanca · desde tu página</span><time>ahora</time></div>
+          </figure>
+        </article>
+
+        <article class="svc-plate" id="svc-chat">
+          <div class="svc-copy">
+            <h3>Asistente de WhatsApp</h3>
+            <p class="svc-lead">Atiende a tus clientes a cualquier hora, como en este chat de ejemplo de una ferretería.</p>
+            <ul class="svc-incl"><li>Responde con tus productos y precios</li><li>Anota a cada interesado</li><li>Te avisa cuando hay un pedido</li></ul>
+            <a class="svc-ask" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20quiero%20un%20asistente%20de%20WhatsApp%20para%20mi%20negocio.">Preguntar por el asistente<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="svc-scene scene-chat" aria-label="Ejemplo: un cliente escribe a las 21:14, el asistente responde y anota el pedido en el registro del negocio.">
+            <div class="sc-phone sc-a">
+              <div class="sp-screen sp-chat">
+                <div class="sc-wa-head"><span class="sc-avatar">SB</span><span><b>Ferretería San Blas</b><small>Asistente · ejemplo</small></span></div>
+                <div class="sc-msgs">
+                  <span class="m in" style="--d:0">Hola, ¿tienen pintura de caucho blanca?<time>21:14</time></span>
+                  <span class="m out" style="--d:1">¡Hola! Sí, el galón para interiores. ¿Lo retiras o te lo enviamos?<time>21:14</time></span>
+                  <span class="m in" style="--d:2">Envíenmelo a La Floresta, porfa.<time>21:15</time></span>
+                  <span class="m out" style="--d:3">Listo, anoté tu pedido. Mañana a primera hora te confirmamos el envío.<time>21:15</time></span>
+                </div>
               </div>
             </div>
+            <div class="sc-card sc-b">
+              <div class="scard-head"><b>Interesados de hoy</b><small>registro · ejemplo</small></div>
+              <span class="lead-row is-new"><time>21:15</time><span><b>Andrea M.</b>Galón de caucho blanco, envío a La Floresta</span><em class="go">Pedido</em></span>
+              <span class="lead-row"><time>18:02</time><span><b>Carlos P.</b>Cotización de 20 sacos de cemento</span><em>Cotizar</em></span>
+              <span class="lead-row"><time>09:41</time><span><b>Lucía R.</b>Horario del sábado</span><em class="ok">Listo</em></span>
+            </div>
+          </figure>
+        </article>
+
+        <article class="svc-plate" id="svc-sys">
+          <div class="svc-copy">
+            <h3>Sistemas a medida</h3>
+            <p class="svc-lead">Ordena lo que hoy llevas en cuadernos y hojas de cálculo.</p>
+            <ul class="svc-incl"><li>Registros de clientes, ventas o inventario</li><li>Reportes listos para revisar</li><li>Hecho para tu forma de trabajar</li></ul>
+            <a class="svc-ask" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20quiero%20un%20sistema%20a%20medida%20para%20mi%20negocio.">Preguntar por un sistema<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <div class="svc-rail"><span></span></div>
-        </div>
-      <ul class="offer-list">
-        <li class="offer-row" id="svc-web" data-svc="0">
-          <svg class="glyph" aria-hidden="true"><use href="#i-web"/></svg>
-          <h3>Páginas web</h3>
-          <div class="offer-body">
-            <p>Tu página propia, para que te encuentren en Google y te escriban.</p>
-            <ul class="offer-incl"><li>Cotización, reservas o pedidos</li><li>Botón directo a tu WhatsApp</li><li>Se ve bien en el celular</li></ul>
+          <figure class="svc-scene scene-sys" aria-label="Ejemplo: panel de pedidos de una ferretería con indicadores del día, gráfico de la semana, inventario y un reporte listo para descargar.">
+            <div class="sc-browser sc-a">
+              <div class="sc-bar"><i></i><i></i><i></i><span>Panel de gestión · ejemplo</span></div>
+              <div class="sd-app">
+                <aside class="sd-nav"><span class="sw-mark">SB</span><span class="on">Pedidos</span><span>Clientes</span><span>Inventario</span><span>Reportes</span></aside>
+                <div class="sd-main">
+                  <div class="sd-kpis">
+                    <span><small>Pedidos hoy</small><b>12</b></span>
+                    <span><small>Por cotizar</small><b>3</b></span>
+                    <span><small>Clientes nuevos</small><b>5</b></span>
+                  </div>
+                  <div class="sd-chart">
+                    <small>Pedidos de la semana</small>
+                    <div class="sd-bars"><i style="--h:.42"><b>L</b></i><i style="--h:.66"><b>M</b></i><i style="--h:.5"><b>X</b></i><i style="--h:.8"><b>J</b></i><i style="--h:.62"><b>V</b></i><i style="--h:1"><b>S</b></i></div>
+                  </div>
+                  <div class="sd-table">
+                    <span><b>Pintura de caucho</b><em>38 galones</em><i class="ok">En stock</i></span>
+                    <span><b>Cemento 50 kg</b><em>6 sacos</em><i class="low">Pedir más</i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sc-toast sc-c"><span class="st-ico st-doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5M9 13h7M9 17h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span><b>Reporte semanal listo</b>Ventas e inventario · PDF</span><time>lunes</time></div>
+          </figure>
+        </article>
+
+        <article class="svc-plate" id="svc-care">
+          <div class="svc-copy">
+            <h3>Mantenimiento mensual</h3>
+            <p class="svc-lead">Nos encargamos de que tu sitio siga al día mientras tú atiendes tu negocio.</p>
+            <ul class="svc-incl"><li>Revisiones y actualizaciones</li><li>Respaldos de tu información</li><li>Cambios pequeños de contenido</li></ul>
+            <a class="svc-ask" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20quiero%20el%20mantenimiento%20mensual%20para%20mi%20sitio.">Preguntar por el mantenimiento<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-        </li>
-        <li class="offer-row" id="svc-chat" data-svc="1">
-          <svg class="glyph" aria-hidden="true"><use href="#i-chat"/></svg>
-          <h3>Asistente de WhatsApp</h3>
-          <div class="offer-body">
-            <p>Atiende a tus clientes a cualquier hora, como en el chat de ejemplo de la ferretería.</p>
-            <ul class="offer-incl"><li>Responde con tus productos y precios</li><li>Anota a cada interesado</li><li>Te avisa cuando hay un pedido</li></ul>
-          </div>
-        </li>
-        <li class="offer-row" id="svc-sys" data-svc="2">
-          <svg class="glyph" aria-hidden="true"><use href="#i-system"/></svg>
-          <h3>Sistemas a medida</h3>
-          <div class="offer-body">
-            <p>Ordena lo que hoy llevas en cuadernos y hojas de cálculo.</p>
-            <ul class="offer-incl"><li>Registros de clientes, ventas o inventario</li><li>Reportes listos para revisar</li><li>Hecho para tu forma de trabajar</li></ul>
-          </div>
-        </li>
-        <li class="offer-row" id="svc-care" data-svc="3">
-          <svg class="glyph" aria-hidden="true"><use href="#i-care"/></svg>
-          <h3>Mantenimiento mensual</h3>
-          <div class="offer-body">
-            <p>Nos encargamos de que tu sitio siga al día mientras tú atiendes tu negocio.</p>
-            <ul class="offer-incl"><li>Revisiones y actualizaciones</li><li>Respaldos de tu información</li><li>Cambios pequeños de contenido</li></ul>
-          </div>
-        </li>
-      </ul>
+          <figure class="svc-scene scene-care" aria-label="Ejemplo: reporte mensual de mantenimiento con respaldos, actualizaciones y un cambio de horario pedido por WhatsApp.">
+            <div class="sc-report sc-a">
+              <div class="sr-head"><span><small>Reporte del mes · ejemplo</small><b>Tu sitio, al día</b></span><span class="sr-status"><i></i>En línea</span></div>
+              <ol class="sr-log">
+                <li style="--d:0"><span class="sr-tick"></span><span><b>Respaldo de tu información</b>Todos los días, 03:00</span><em>Hecho</em></li>
+                <li style="--d:1"><span class="sr-tick"></span><span><b>Actualizaciones de seguridad</b>Semana 2</span><em>Hecho</em></li>
+                <li style="--d:2"><span class="sr-tick"></span><span><b>Nuevo horario de atención</b>Lo pediste por WhatsApp</span><em>Publicado</em></li>
+                <li style="--d:3"><span class="sr-tick"></span><span><b>Revisión en celular y computador</b>Todo se ve bien</span><em>Hecho</em></li>
+              </ol>
+            </div>
+            <div class="sc-bubble sc-b"><span class="sc-avatar hx">HX</span><span><b>Hexnex</b>Listo, ya publicamos tu nuevo horario de sábado.<time>10:02</time></span></div>
+          </figure>
+        </article>
+
       </div>
     </section>
 
@@ -356,7 +382,7 @@
 
   <a class="wa-float" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20vi%20su%20p%C3%A1gina%20web" aria-label="Escríbenos por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
-  <script src="scroll.js?v=20261211e" defer></script>
+  <script src="scroll.js?v=20261211f" defer></script>
   <script type="module" src="hero3d.js?v=20261211c"></script>
 </body>
 </html>

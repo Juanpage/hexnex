@@ -120,14 +120,6 @@
   const impact = document.querySelector('.impact');
   const counters = Array.from(document.querySelectorAll('[data-count-to]'));
 
-  // ---------- servicios ----------
-  const story = document.querySelector('.svc-story');
-  const rows = story ? Array.from(story.querySelectorAll('.offer-row')) : [];
-  const uis = story ? Array.from(story.querySelectorAll('.ui')) : [];
-  const svcNum = story ? story.querySelector('.svc-num') : null;
-  const rail = story ? story.querySelector('.svc-rail') : null;
-  let activeService = -1;
-
   // ---------- pasos ----------
   const method = document.querySelector('.method');
   const steps = method ? Array.from(method.children) : [];
@@ -152,6 +144,8 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
   headings.forEach((h) => revealOnce.observe(h));
+  // Servicios: cada escena se arma una vez cuando entra en pantalla
+  document.querySelectorAll('.svc-plate').forEach((el) => revealOnce.observe(el));
 
   // Una vez a la vista, el texto queda completo: nada depende de seguir bajando para poder leerlo.
   const playOnce = new IntersectionObserver((entries) => {
@@ -200,36 +194,6 @@
       const host = c.closest('section') || c;
       c.textContent = String(Math.round(target * enter(host, 0.85, 0.35)));
     });
-
-    if (story && rows.length) {
-      const mid = vh() * 0.55;
-      let active = 0;
-      rows.forEach((row, i) => { if (row.getBoundingClientRect().top < mid) active = i; });
-      rows.forEach((row, i) => row.classList.toggle('is-active', i === active));
-      uis.forEach((ui, i) => {
-        ui.classList.toggle('is-active', i === active);
-        let bp = i < active ? 1 : 0;
-        if (i === active) {
-          const r = rows[i].getBoundingClientRect();
-          bp = clamp01((vh() * 0.95 - r.top) / (r.height * 0.75));
-        }
-        ui.style.setProperty('--bp', bp.toFixed(3));
-      });
-      if (active !== activeService) {
-        activeService = active;
-        if (svcNum) {
-          svcNum.textContent = String(active + 1).padStart(2, '0');
-          svcNum.classList.remove('is-flip');
-          void svcNum.offsetWidth;
-          svcNum.classList.add('is-flip');
-        }
-      }
-      if (rail) {
-        const r = story.getBoundingClientRect();
-        rail.style.setProperty('--total', clamp01((vh() * 0.55 - r.top) / Math.max(1, r.height - vh() * 0.3)).toFixed(3));
-      }
-    }
-
 
     opening.forEach((el) => el.style.setProperty('--e', enter(el, 1, 0.55).toFixed(3)));
     if (bandInner) bandInner.style.setProperty('--e', enter(bandInner, 1, 0.6).toFixed(3));

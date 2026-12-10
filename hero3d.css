@@ -90,13 +90,18 @@
 /* Celular y tablet vertical: la escena arriba, el texto abajo (misma regla que STACKED en hero3d.js) */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
   .h3d { min-height: calc(100svh - 64px); }
-  .h3d-inner { align-self: end; padding-top: 46svh; padding-bottom: 24px; }
+  /* La escena ocupa el primer 30 % para que el titular y el botón de WhatsApp entren en la primera pantalla */
+  .h3d-inner { align-self: end; padding-top: 30svh; padding-bottom: 24px; }
   .h3d-veil { background: linear-gradient(180deg, transparent 0%, transparent 32%, rgb(7 18 50 / 0.78) 52%, rgb(7 18 50 / 0.92) 100%); }
-  .h3d-fallback { right: 50%; top: 22%; translate: 50% -50%; width: 160px; }
+  .h3d-fallback { right: 50%; top: 15%; translate: 50% -50%; width: 120px; }
   .h3d h1 { margin-top: 14px; font-size: clamp(42px, 12vw, 60px); }
   .h3d .lede { margin-top: 18px; }
   .h3d .wa-btn { margin-top: 24px; }
   .h3d-services { margin-top: 24px; }
   .h3d-services a { font-size: 13px; padding: 6px 12px 6px 8px; }
   .h3d-services svg { width: 18px; height: 18px; }
+}
+/* Celulares bajos (667 px o menos): la escena cede un poco más de alto */
+@media (max-width: 760px) and (max-height: 700px) {
+  .h3d-inner { padding-top: 24svh; }
 }

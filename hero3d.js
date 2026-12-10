@@ -25,7 +25,7 @@ async function startScene() {
   try {
     if (!hasWebGL()) throw new Error('el navegador no tiene WebGL');
     const THREE = await import('./vendor/three.module.min.js');
-    const mod = await import('./propuestas/embudo.js?v=20261210q');
+    const mod = await import('./propuestas/embudo.js?v=20261211s');
     mod.default(THREE, { hero, canvas, chips, reduceMotion, finePointer, STACKED });
   } catch (error) {
     hero.classList.add('is-static');

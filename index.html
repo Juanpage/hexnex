@@ -18,8 +18,8 @@
   <link rel="preload" href="fonts/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hanken-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261211b">
-  <link rel="stylesheet" href="hero3d.css?v=20261211">
-  <link rel="stylesheet" href="scroll.css?v=20261211b">
+  <link rel="stylesheet" href="hero3d.css?v=20261211c">
+  <link rel="stylesheet" href="scroll.css?v=20261211d">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -90,16 +90,19 @@
           <div class="svc-meter"><span class="svc-num">01</span><span class="svc-of">/ 04</span></div>
           <div class="svc-screen">
             <div class="ui ui-web" data-ui="0">
-              <div class="ui-bar"><i></i><i></i><i></i><span class="b" style="--i:0"></span></div>
+              <div class="ui-bar"><i></i><i></i><i></i><span class="b ui-url" style="--i:0">ferretería san blas · ejemplo</span></div>
               <div class="ui-web-body">
-                <span class="b ui-logo" style="--i:1"></span>
-                <span class="b ui-nav" style="--i:1.5"></span>
-                <span class="b ui-hero" style="--i:2"></span>
-                <span class="b ui-line w80" style="--i:3"></span>
-                <span class="b ui-line w60" style="--i:3.5"></span>
-                <span class="b ui-btn" style="--i:4.5">Cotizar</span>
-                <span class="b ui-wa" style="--i:5.5"><svg class="ico"><use href="#i-whatsapp"/></svg></span>
-                <span class="b ui-tile" style="--i:6"></span><span class="b ui-tile" style="--i:6.4"></span><span class="b ui-tile" style="--i:6.8"></span>
+                <div class="b ui-site-head" style="--i:1"><span class="ui-mark">SB</span><b>San Blas</b><span class="ui-menu"><span>Productos</span><span>Envíos</span><span>Contacto</span></span></div>
+                <div class="b ui-hero" style="--i:2">
+                  <small>Ferretería en Quito</small>
+                  <strong>Todo para tu obra, con envío a tu casa.</strong>
+                  <span class="ui-cta"><svg class="ico"><use href="#i-whatsapp"/></svg>Cotizar por WhatsApp</span>
+                </div>
+                <div class="ui-products">
+                  <span class="b ui-prod" style="--i:4"><i class="ui-swatch s1"></i>Pintura de caucho<small>Pedir cotización</small></span>
+                  <span class="b ui-prod" style="--i:5"><i class="ui-swatch s2"></i>Cemento y bloques<small>Pedir cotización</small></span>
+                  <span class="b ui-prod" style="--i:6"><i class="ui-swatch s3"></i>Herramientas<small>Pedir cotización</small></span>
+                </div>
               </div>
             </div>
             <div class="ui ui-chat" data-ui="1">
@@ -113,17 +116,32 @@
               </div>
             </div>
             <div class="ui ui-sys" data-ui="2">
-              <div class="ui-sys-tabs"><span class="b" style="--i:0">Clientes</span><span class="b" style="--i:0.5">Ventas</span><span class="b" style="--i:1">Inventario</span></div>
-              <div class="ui-chart"><i class="b" style="--i:1.5;--h:.45"></i><i class="b" style="--i:2;--h:.7"></i><i class="b" style="--i:2.5;--h:.55"></i><i class="b" style="--i:3;--h:.85"></i><i class="b" style="--i:3.5;--h:.65"></i><i class="b" style="--i:4;--h:1"></i></div>
-              <div class="ui-rows"><span class="b" style="--i:4.5"></span><span class="b" style="--i:5"></span><span class="b" style="--i:5.5"></span><span class="b" style="--i:6"></span></div>
+              <div class="ui-sys-top"><b class="b" style="--i:0">Panel · San Blas</b><span class="ui-sys-tabs"><span class="b is-on" style="--i:0.5">Pedidos</span><span class="b" style="--i:0.8">Clientes</span><span class="b" style="--i:1.1">Inventario</span></span></div>
+              <div class="ui-kpis">
+                <span class="b ui-kpi" style="--i:1.5"><small>Pedidos hoy</small><b>12</b></span>
+                <span class="b ui-kpi" style="--i:2"><small>Por cotizar</small><b>3</b></span>
+                <span class="b ui-kpi" style="--i:2.5"><small>Clientes nuevos</small><b>5</b></span>
+              </div>
+              <div class="ui-chart-box">
+                <small class="b" style="--i:3">Pedidos de la semana · ejemplo</small>
+                <div class="ui-chart"><i class="b" style="--i:3.3;--h:.45"></i><i class="b" style="--i:3.7;--h:.7"></i><i class="b" style="--i:4.1;--h:.55"></i><i class="b" style="--i:4.5;--h:.85"></i><i class="b" style="--i:4.9;--h:.65"></i><i class="b" style="--i:5.3;--h:1"></i></div>
+                <div class="ui-days" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div>
+              </div>
+              <div class="ui-orders">
+                <span class="b" style="--i:6"><b>Andrea M.</b>Galón de caucho blanco<em class="go">Listo</em></span>
+                <span class="b" style="--i:6.6"><b>Carlos P.</b>20 sacos de cemento<em>Por cotizar</em></span>
+              </div>
             </div>
             <div class="ui ui-care" data-ui="3">
-              <div class="ui-ring"><span>Al día</span></div>
-              <ul class="ui-checks">
-                <li class="b" style="--i:2"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Revisiones y actualizaciones</li>
-                <li class="b" style="--i:3.5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Respaldos de tu información</li>
-                <li class="b" style="--i:5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cambios pequeños de contenido</li>
-              </ul>
+              <div class="b ui-care-head" style="--i:0"><b>Reporte del mes</b><small>tu sitio · ejemplo</small></div>
+              <div class="ui-care-main">
+                <div class="ui-ring"><span>Al día<small>sitio en línea</small></span></div>
+                <ul class="ui-checks">
+                  <li class="b" style="--i:2"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Respaldo de tu información<small>hoy, 03:00</small></span></li>
+                  <li class="b" style="--i:3.5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Actualizaciones de seguridad<small>esta semana</small></span></li>
+                  <li class="b" style="--i:5"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Nuevo horario publicado<small>lo pediste por WhatsApp</small></span></li>
+                </ul>
+              </div>
             </div>
           </div>
           <div class="svc-rail"><span></span></div>
@@ -199,19 +217,19 @@
           <div class="folio-stage">
             <div class="frame-browser frame-scroll">
               <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>fundargalapagos.org</span></div>
-              <div class="shot"><img src="work-fundar.jpg" alt="Página completa del sitio de Fundar Galápagos" width="768" loading="lazy"></div>
+              <div class="shot" tabindex="0" role="region" aria-label="Página completa del sitio de Fundar Galápagos. Desplázate dentro para recorrerla."><img src="work-fundar.jpg" alt="Página completa del sitio de Fundar Galápagos" width="768" loading="lazy"></div><span class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg><span class="on-mouse">Desliza para recorrer</span><span class="on-touch">Toca para recorrer</span></span>
             </div>
           </div>
-          <figcaption><b>Fundar Galápagos</b><span>Sitio web de una fundación · se recorre sola</span></figcaption>
+          <figcaption><b>Fundar Galápagos</b><span>Sitio web de una fundación · recórrela dentro del marco</span></figcaption>
         </figure>
         <figure class="folio-card">
           <div class="folio-stage">
             <div class="frame-browser frame-scroll">
               <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Ángeles en Acción</span></div>
-              <div class="shot"><img src="work-angeles.jpg" alt="Página completa del sitio de la fundación Ángeles en Acción" width="768" loading="lazy"></div>
+              <div class="shot" tabindex="0" role="region" aria-label="Página completa del sitio de la fundación Ángeles en Acción. Desplázate dentro para recorrerla."><img src="work-angeles.jpg" alt="Página completa del sitio de la fundación Ángeles en Acción" width="768" loading="lazy"></div><span class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg><span class="on-mouse">Desliza para recorrer</span><span class="on-touch">Toca para recorrer</span></span>
             </div>
           </div>
-          <figcaption><b>Ángeles en Acción</b><span>Sitio y panel para una fundación de Cayambe · se recorre sola</span></figcaption>
+          <figcaption><b>Ángeles en Acción</b><span>Sitio y panel para una fundación de Cayambe · recórrela dentro del marco</span></figcaption>
         </figure>
         <figure class="folio-card">
           <div class="folio-stage">
@@ -261,19 +279,19 @@
           <div class="folio-stage">
             <div class="frame-browser frame-scroll">
               <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Panel de gestión</span></div>
-              <div class="shot"><img src="work-academia.jpg" alt="Pantallas del sistema de una academia: ingreso, panel con indicadores, gestión de aspirantes y reportes" width="768" loading="lazy"></div>
+              <div class="shot" tabindex="0" role="region" aria-label="Pantallas del sistema de una academia: ingreso, panel con indicadores, gestión de aspirantes y reportes. Desplázate dentro para recorrerla."><img src="work-academia.jpg" alt="Pantallas del sistema de una academia: ingreso, panel con indicadores, gestión de aspirantes y reportes" width="768" loading="lazy"></div><span class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg><span class="on-mouse">Desliza para recorrer</span><span class="on-touch">Toca para recorrer</span></span>
             </div>
           </div>
-          <figcaption><b>Academia Militar Digital</b><span>Ingreso, panel, aspirantes y reportes · datos de ejemplo · se recorre sola</span></figcaption>
+          <figcaption><b>Academia Militar Digital</b><span>Ingreso, panel, aspirantes y reportes · datos de ejemplo · recórrela dentro del marco</span></figcaption>
         </figure>
         <figure class="folio-card">
           <div class="folio-stage">
             <div class="frame-browser frame-scroll">
               <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>juanpage.github.io/hexnex</span></div>
-              <div class="shot"><img src="work-hexnex.jpg" alt="Página completa del sitio web de Hexnex" width="720" loading="lazy"></div>
+              <div class="shot" tabindex="0" role="region" aria-label="Página completa del sitio web de Hexnex. Desplázate dentro para recorrerla."><img src="work-hexnex.jpg" alt="Página completa del sitio web de Hexnex" width="720" loading="lazy"></div><span class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg><span class="on-mouse">Desliza para recorrer</span><span class="on-touch">Toca para recorrer</span></span>
             </div>
           </div>
-          <figcaption><b>Sitio web de Hexnex</b><span>Diseñado a la medida · se recorre sola</span></figcaption>
+          <figcaption><b>Sitio web de Hexnex</b><span>Diseñado a la medida · recórrela dentro del marco</span></figcaption>
         </figure>
       </div>
       <p class="works-note">El asistente y el panel muestran datos de ejemplo. Con tu negocio usamos tus productos, tus horarios y tus precios.</p>
@@ -338,7 +356,7 @@
 
   <a class="wa-float" href="https://wa.me/593983150933?text=Hola%20Hexnex%2C%20vi%20su%20p%C3%A1gina%20web" aria-label="Escríbenos por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
-  <script src="scroll.js?v=20261211b" defer></script>
-  <script type="module" src="hero3d.js?v=20261211"></script>
+  <script src="scroll.js?v=20261211d" defer></script>
+  <script type="module" src="hero3d.js?v=20261211c"></script>
 </body>
 </html>

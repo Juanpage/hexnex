@@ -30,6 +30,18 @@
     }
   });
 
+  // ---------- WhatsApp: un solo botón a la vez ----------
+  // El botón flotante se oculta mientras se ve otro botón grande de WhatsApp o el bloque de contacto.
+  const waFloat = document.querySelector('.wa-float');
+  if (waFloat && 'IntersectionObserver' in window) {
+    const shown = new Set();
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) shown.add(entry.target); else shown.delete(entry.target); });
+      waFloat.classList.toggle('is-hidden', shown.size > 0);
+    }, { threshold: 0.1 });
+    document.querySelectorAll('main .wa-btn-lg, .back').forEach((el) => watch.observe(el));
+  }
+
   if (reduceMotion) {
     root.classList.add('no-motion');
     window.addEventListener('scroll', updateBar, { passive: true });

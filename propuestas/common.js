@@ -273,7 +273,7 @@ export function serviceIcon(THREE, kind, size = 256) {
 }
 
 export function loadLogo(THREE) {
-  const tex = new THREE.TextureLoader().load('../logo-mark.png');
+  const tex = new THREE.TextureLoader().load('logo-mark.png');
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return tex;

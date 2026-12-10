@@ -18,17 +18,12 @@
 .kt .wi { display: inline-block; }
 .js-motion .kt .wi { transform: translate3d(0, 108%, 0); transition: transform 1s var(--ease) calc(var(--i, 0) * 70ms); }
 .js-motion .kt.is-in .wi { transform: none; }
-.js-motion .kt .accent .wi {
-  color: transparent;
-  background: linear-gradient(90deg, var(--blue) 0 50%, #b8c4dc 50% 100%) no-repeat;
-  background-size: 200% 100%;
-  background-position: calc(100% - var(--fill, 1) * 100%) 0;
-  -webkit-background-clip: text; background-clip: text;
-}
+/* La palabra clave toma su color justo después de entrar, una sola vez */
+.js-motion .kt .accent .wi { color: var(--ink); transition: transform 1s var(--ease) calc(var(--i, 0) * 70ms), color 0.7s var(--ease) calc(0.45s + var(--i, 0) * 70ms); }
+.js-motion .kt.is-in .accent .wi { color: var(--blue); }
 
-/* Párrafos que se encienden palabra por palabra */
-.js-motion .kp .kw { opacity: 0.18; transition: opacity 0.4s var(--ease); }
-.js-motion .kp .kw.is-lit { opacity: 1; }
+/* Titular 24 h: se enciende en cascada al aparecer */
+.is-kinetic .kw { transition: opacity 0.7s var(--ease) calc(var(--i, 0) * 60ms), filter 0.7s var(--ease) calc(var(--i, 0) * 60ms); }
 
 /* ---------- Servicios: la pantalla se construye mientras bajas ---------- */
 .svc-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
@@ -127,12 +122,13 @@
 .js-motion .svc-story .offer-row { opacity: 0.25; transition: opacity 0.5s var(--ease); }
 .js-motion .svc-story .offer-row.is-active { opacity: 1; }
 
-/* ---------- Pasos: la línea se dibuja y cada número se enciende al pasar ---------- */
-.js-motion .method::before { opacity: 0.9; transform-origin: left; transform: scaleX(var(--p, 1)); }
-.js-motion .method .step-n { background: #fff; color: var(--ink-soft); box-shadow: 0 0 0 6px var(--paper), inset 0 0 0 2px var(--hair); transition: background-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease), transform 0.5s var(--ease); }
-.js-motion .method li.is-on .step-n { background: var(--blue); color: #fff; box-shadow: 0 0 0 6px var(--paper); transform: scale(1.12); }
-.js-motion .method li h3, .js-motion .method li p, .js-motion .method li .step-tag { opacity: 0.3; transition: opacity 0.5s var(--ease); }
-.js-motion .method li.is-on h3, .js-motion .method li.is-on p, .js-motion .method li.is-on .step-tag { opacity: 1; }
+/* ---------- Pasos: al aparecer, la línea se dibuja y los números se encienden en orden (una vez) ---------- */
+.js-motion .method::before { opacity: 0.9; transform-origin: left; transform: scaleX(0); transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+.js-motion .method.is-in::before { transform: none; }
+.js-motion .method .step-n { background: #fff; color: var(--ink-soft); box-shadow: 0 0 0 6px var(--paper), inset 0 0 0 2px var(--hair); transition: background-color 0.4s var(--ease) calc(0.15s + var(--i, 0) * 0.42s), color 0.4s var(--ease) calc(0.15s + var(--i, 0) * 0.42s), box-shadow 0.4s var(--ease) calc(0.15s + var(--i, 0) * 0.42s); }
+.js-motion .method.is-in .step-n { background: var(--blue); color: #fff; box-shadow: 0 0 0 6px var(--paper); }
+.js-motion .method li > :not(.step-n) { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 0.6s var(--ease) calc(0.25s + var(--i, 0) * 0.42s), transform 0.7s var(--ease) calc(0.25s + var(--i, 0) * 0.42s); }
+.js-motion .method.is-in li > :not(.step-n) { opacity: 1; transform: none; }
 
 /* ---------- Incluido: líneas que se trazan e íconos que se dibujan ---------- */
 .feat-grid li { position: relative; background: none; border: 0; border-radius: 0; padding: 28px 8px 8px; }
@@ -143,9 +139,14 @@
 .js-motion .feat-grid .feat-ico svg { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.6s var(--ease) calc(0.2s + var(--i, 0) * 90ms); }
 .js-motion .feat-grid li.is-in .feat-ico svg { stroke-dashoffset: 0; }
 
-/* ---------- Trabajos: las capturas se recorren solas con el scroll ---------- */
-.folio-card .shot img { transition: none; transform: translate3d(0, calc(var(--shift, 0) * -1px), 0); }
-.folio-card:hover .shot img { transform: translate3d(0, calc(var(--shift, 0) * -1px), 0); }
+/* ---------- Trabajos: cada captura empieza en su inicio y se recorre de una en una (scroll.js) ---------- */
+.js-motion .folio-card .shot img, .js-motion .folio-card:hover .shot img { transition: none; transform: translate3d(0, calc(var(--shift, 0) * -1px), 0); }
+/* Avance del recorrido: una línea fina bajo la barra del navegador */
+.js-motion .frame-scroll .browser-bar { position: relative; }
+.js-motion .frame-scroll .browser-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: left; transform: scaleX(var(--tour, 0));
+}
 
 /* ---------- Transiciones: los bloques oscuros se abren al entrar en vez de cortar ---------- */
 .impact, .back {
@@ -175,7 +176,9 @@
 }
 @media (max-width: 600px) {
   .svc-stage { top: 64px; }
-  .method::after { content: ""; position: absolute; left: 22px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--blue), var(--cyan)); transform-origin: top; transform: scaleY(var(--p, 1)); z-index: 0; }
+  .method::after { content: ""; position: absolute; left: 22px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--blue), var(--cyan)); transform-origin: top; z-index: 0; }
+  .js-motion .method::after { transform: scaleY(0); transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+  .js-motion .method.is-in::after { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

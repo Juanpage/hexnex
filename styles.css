@@ -603,6 +603,11 @@ h1 .accent { color: var(--blue); }
 @media (max-width: 600px) {
   .feat-grid { grid-template-columns: minmax(0, 1fr); }
   .method { grid-template-columns: minmax(0, 1fr); }
+  /* En una columna, el texto va a la derecha de la línea vertical que une los números */
+  .method li { grid-template-columns: 46px minmax(0, 1fr); column-gap: 18px; row-gap: 8px; }
+  .method li .step-n { grid-row: 1 / span 3; }
+  .method li > :not(.step-n) { grid-column: 2; }
+  .method .step-tag { margin-top: 12px; }
   .folio-stage { height: 440px; padding: 24px 16px 0; }
   .folio-card:hover .shot img { transform: translateY(calc(-100% + 380px)); }
 }

@@ -7,7 +7,7 @@ import { RenderPass } from '../vendor/pp/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/pp/UnrealBloomPass.js';
 import { SMAAPass } from '../vendor/pp/SMAAPass.js';
 import { OutputPass } from '../vendor/pp/OutputPass.js';
-import { runScene, clamp01, lerp, easeOutExpo, easeInOut, glowTexture, serviceIcon, hexShape } from './common.js';
+import { runScene, clamp01, lerp, easeOutExpo, easeInOut, glowTexture, serviceIcon, hexShape } from './common.js?v=20261210q';
 
 const TOP_Y = 2.0;
 const DROP = 3.3;                         // altura del embudo
@@ -29,7 +29,6 @@ function build(THREE, { rig, camera, small }) {
   const glow = glowTexture(THREE);
 
   const funnel = new THREE.Group();
-  funnel.rotation.order = 'YXZ';
   funnel.rotation.x = TILT;
   funnel.position.y = 0.35;
   rig.add(funnel);
@@ -176,9 +175,6 @@ function build(THREE, { rig, camera, small }) {
 
     funnel.rotation.x = TILT + s.pointerSmooth.y * 0.08 + s.scroll * 0.2;
     funnel.rotation.z = -s.pointerSmooth.x * 0.08;
-    // El embudo está a la derecha de la cámara: inclinado hacia ella sin más, la perspectiva lo
-    // hacía ver ladeado a la derecha. Se gira para que su inclinación apunte a la cámara.
-    funnel.rotation.y = Math.atan2(-rig.position.x, camera.position.z);
     funnel.position.y = 0.5 + Math.sin(t * 0.7) * 0.04;
     surface.rotation.y = t * 0.4;
     surfMat.uniforms.uTime.value = t;

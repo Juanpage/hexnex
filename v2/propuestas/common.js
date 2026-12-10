@@ -81,8 +81,13 @@ export function runScene(THREE, ctx, build, opts = {}) {
     const [bw, bh] = api.size;
     if (!STACKED.matches) {
       rigScale = Math.min(1.15, (visW * 0.5) / bw, (visH * 0.86) / bh);
-      rigBase.set(visW * 0.23, -(api.center || 0) * rigScale, 0);
+      // La escena queda al centro de la cámara y se corre a la derecha desplazando el encuadre
+      // (como el descentrado de una lente): sin esto, al estar fuera del eje, la perspectiva
+      // la deformaba y la hacía ver ladeada.
+      rigBase.set(0, -(api.center || 0) * rigScale, 0);
+      camera.setViewOffset(w, h, -w * 0.23, 0, w, h);
     } else {
+      camera.clearViewOffset();
       rigScale = Math.min(1, (visW * 0.92) / bw, (visH * 0.42) / bh);
       rigBase.set(0, visH * 0.5 - (bh / 2) * rigScale - visH * 0.06 - (api.center || 0) * rigScale, 0);
     }

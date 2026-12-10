@@ -10,6 +10,26 @@
     if (bar) bar.classList.toggle('is-scrolled', window.scrollY > 8);
   }
 
+  // ---------- trabajos: el visitante recorre cada captura con su propio scroll ----------
+  const coarse = window.matchMedia('(pointer: coarse)');
+  Array.from(document.querySelectorAll('.frame-scroll')).forEach((frame) => {
+    const shot = frame.querySelector('.shot');
+    if (!shot) return;
+    const track = () => {
+      const range = shot.scrollHeight - shot.clientHeight;
+      frame.style.setProperty('--tour', range > 0 ? (shot.scrollTop / range).toFixed(3) : '0');
+      if (shot.scrollTop > 24) frame.classList.add('is-scrolled');
+    };
+    shot.addEventListener('scroll', track, { passive: true });
+    // En pantallas táctiles la captura se activa con un toque y se suelta al salir de la vista
+    if (coarse.matches) {
+      frame.addEventListener('click', () => frame.classList.add('is-live'));
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (!entry.isIntersecting) frame.classList.remove('is-live'); });
+      }).observe(frame);
+    }
+  });
+
   if (reduceMotion) {
     root.classList.add('no-motion');
     window.addEventListener('scroll', updateBar, { passive: true });
@@ -102,17 +122,6 @@
   steps.forEach((li, i) => li.style.setProperty('--i', i));
 
   // ---------- trabajos ----------
-  const tours = Array.from(document.querySelectorAll('.frame-scroll')).map((frame) => ({
-    frame,
-    card: frame.closest('.folio-card'),
-    img: frame.querySelector('.shot img'),
-    shift: 0,
-    phase: 'rest',   // rest → hold → down → stay → up → done
-    since: 0,
-    from: 0,
-    paused: false,
-    done: false,
-  }));
   const thread = document.querySelector('[data-thread]');
   const threadMsgs = thread ? Array.from(thread.children) : [];
   if (thread) thread.classList.add('is-armed');
@@ -209,91 +218,10 @@
       }
     }
 
-    pickTour();
 
     opening.forEach((el) => el.style.setProperty('--e', enter(el, 1, 0.55).toFixed(3)));
     if (bandInner) bandInner.style.setProperty('--e', enter(bandInner, 1, 0.6).toFixed(3));
   }
-
-  // ---------- trabajos: recorrido de las capturas, de una en una ----------
-  // Cada captura se ve primero desde su inicio. La tarjeta más centrada y completa en pantalla espera,
-  // recorre su sitio hasta el final y vuelve arriba; luego le toca a la siguiente. Cursor o toque: pausa.
-  const HOLD_TOP = 1500, HOLD_END = 1100, SPEED = 260, BACK = 900;
-  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  let current = null;
-  let tourFrame = 0;
-
-  function rangeOf(t) {
-    if (!t.img || !t.img.complete) return 0;
-    return Math.max(0, t.img.offsetHeight - t.img.parentElement.clientHeight);
-  }
-  function visibleShare(el) {
-    const r = el.getBoundingClientRect();
-    const seen = Math.min(r.bottom, vh()) - Math.max(r.top, 72);
-    return r.height ? seen / r.height : 0;
-  }
-  function pickTour() {
-    tours.forEach((t) => { if (visibleShare(t.card) <= 0) { t.done = false; t.paused = false; } });
-    if (current && visibleShare(current.card) < 0.6) current = null;
-    if (!current) {
-      let best = null, bestDist = Infinity;
-      tours.forEach((t) => {
-        if (t.done || t.paused || visibleShare(t.frame) < 0.92 || rangeOf(t) === 0) return;
-        const r = t.frame.getBoundingClientRect();
-        const dist = Math.abs(r.top + r.height / 2 - vh() / 2);
-        if (dist < bestDist) { best = t; bestDist = dist; }
-      });
-      if (best) { current = best; best.phase = 'hold'; best.since = performance.now(); best.from = best.shift; }
-    }
-    startTour();
-  }
-  function setShift(t, px) {
-    t.shift = px;
-    t.img.style.setProperty('--shift', px.toFixed(1));
-    const range = rangeOf(t);
-    t.frame.style.setProperty('--tour', range ? (px / range).toFixed(3) : '0');
-  }
-  function stepTour(now) {
-    tourFrame = 0;
-    let busy = false;
-    tours.forEach((t) => {
-      const range = rangeOf(t);
-      if (t !== current) {
-        // fuera de turno: vuelve suave a su inicio
-        if (t.shift > 0.5) { setShift(t, t.shift * 0.86); busy = true; } else if (t.shift) setShift(t, 0);
-        return;
-      }
-      busy = true;
-      if (t.paused) { t.since = now - (t.pausedAt || 0); return; }
-      const dt = now - t.since;
-      if (t.phase === 'hold') {
-        if (dt >= HOLD_TOP) { t.phase = 'down'; t.since = now; t.from = t.shift; }
-      } else if (t.phase === 'down') {
-        const dur = Math.max(1, ((range - t.from) / SPEED) * 1000);
-        const k = Math.min(1, dt / dur);
-        setShift(t, t.from + (range - t.from) * easeInOut(k));
-        if (k >= 1) { t.phase = 'stay'; t.since = now; }
-      } else if (t.phase === 'stay') {
-        if (dt >= HOLD_END) { t.phase = 'up'; t.since = now; t.from = t.shift; }
-      } else if (t.phase === 'up') {
-        const k = Math.min(1, dt / BACK);
-        setShift(t, t.from * (1 - easeInOut(k)));
-        if (k >= 1) { t.phase = 'rest'; t.done = true; current = null; pickTour(); }
-      }
-    });
-    if (busy) startTour();
-  }
-  function startTour() {
-    if (!tourFrame) tourFrame = window.requestAnimationFrame(stepTour);
-  }
-  tours.forEach((t) => {
-    if (t.img) t.img.addEventListener('load', requestUpdate);
-    const pause = () => { if (!t.paused) { t.paused = true; t.pausedAt = performance.now() - t.since; } };
-    const resume = () => { if (t.paused) { t.paused = false; t.since = performance.now() - (t.pausedAt || 0); pickTour(); } };
-    t.card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(); });
-    t.card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') resume(); });
-    t.card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') (t.paused ? resume : pause)(); });
-  });
 
   function requestUpdate() {
     if (!ticking) {

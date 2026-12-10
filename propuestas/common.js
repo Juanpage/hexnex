@@ -88,8 +88,10 @@ export function runScene(THREE, ctx, build, opts = {}) {
       camera.setViewOffset(w, h, -w * 0.23, 0, w, h);
     } else {
       camera.clearViewOffset();
-      rigScale = Math.min(1, (visW * 0.92) / bw, (visH * 0.42) / bh);
-      rigBase.set(0, visH * 0.5 - (bh / 2) * rigScale - visH * 0.06 - (api.center || 0) * rigScale, 0);
+      // La escena ocupa el alto que deja libre hero3d.css (30svh, o 24svh en celulares bajos)
+      const sceneShare = window.innerHeight <= 700 ? 0.21 : 0.28;
+      rigScale = Math.min(1, (visW * 0.92) / bw, (visH * sceneShare) / bh);
+      rigBase.set(0, visH * 0.5 - (bh / 2) * rigScale - visH * 0.025 - (api.center || 0) * rigScale, 0);
     }
   }
   window.addEventListener('resize', () => { layout(); if (reduceMotion) simulate(0); });

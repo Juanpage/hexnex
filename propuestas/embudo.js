@@ -7,7 +7,7 @@ import { RenderPass } from '../vendor/pp/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/pp/UnrealBloomPass.js';
 import { SMAAPass } from '../vendor/pp/SMAAPass.js';
 import { OutputPass } from '../vendor/pp/OutputPass.js';
-import { runScene, clamp01, lerp, easeOutExpo, easeInOut, glowTexture, serviceIcon, hexShape } from './common.js?v=20261210q';
+import { runScene, clamp01, lerp, easeOutExpo, easeInOut, glowTexture, serviceIcon, hexShape } from './common.js?v=20261211s';
 
 const TOP_Y = 2.0;
 const DROP = 3.3;                         // altura del embudo

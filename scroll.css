@@ -153,7 +153,8 @@
 .svc-story .offer-row .glyph { grid-row: span 2; }
 .svc-story .offer-row h3 { font-weight: 800; font-size: clamp(34px, 3.6vw, 56px); letter-spacing: -0.04em; }
 .svc-story .offer-body { grid-column: 2; }
-.js-motion .svc-story .offer-row { opacity: 0.25; transition: opacity 0.5s var(--ease); }
+/* Los servicios no activos se atenúan sin dejar de leerse */
+.js-motion .svc-story .offer-row { opacity: 0.55; transition: opacity 0.5s var(--ease); }
 .js-motion .svc-story .offer-row.is-active { opacity: 1; }
 
 /* ---------- Pasos: al aparecer, la línea se dibuja y los números se encienden en orden (una vez) ---------- */
